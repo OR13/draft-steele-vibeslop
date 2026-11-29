@@ -156,6 +156,30 @@ informative:
     author:
       - org: Anthropic
     date: false
+  CLAUDE-CODE-LOOP:
+    title: "How Claude Code works"
+    target: https://code.claude.com/docs/en/how-claude-code-works
+    author:
+      - org: Anthropic
+    date: false
+  ANTIGRAVITY:
+    title: "Google Antigravity: Get started"
+    target: https://antigravity.google/docs/getting-started?tab=cli
+    author:
+      - org: Google
+    date: false
+  GROK-BOT:
+    title: "Introducing Grok Bot"
+    target: https://x.ai/news/introducing-grok-bot
+    author:
+      - org: xAI
+    date: 2026-08-11
+  DOTS:
+    title: "Introducing dots"
+    target: https://openai.com/index/introducing-dots/
+    author:
+      - org: OpenAI
+    date: 2026-09-29
   GPT-TERRA:
     title: "GPT"
     target: https://openai.com
@@ -261,6 +285,19 @@ Agent Session:
   begins when an Agent is given a Task and ends when the work is
   complete or otherwise terminated. Multiple Agent Sessions may run in
   parallel, each progressing independent work.
+
+Persistent Agent:
+: An Agent with an ongoing delegated responsibility that survives an
+  individual Task or Agent Session. Durable state and an activation
+  mechanism allow it to continue or initiate authorized work between
+  human interactions. It may use multiple short-lived Agent Sessions;
+  persistence does not require a continuously running LLM invocation.
+
+Ephemeral Agent Session:
+: An Agent Session created for a bounded Task and terminated when that
+  Task completes or reaches another stopping condition. Its artifacts,
+  Trajectory, and selected state may outlive the session. Either a human
+  or another system, including a Persistent Agent, may initiate it.
 
 Agent Team:
 : A set of Agent Sessions that collaborate on related Tasks, typically
@@ -507,6 +544,83 @@ This document covers software product delivery: design, implementation,
 release, and the roles described in {{roles}}.  Other organizational
 functions, including executive decision-making and sales, are out of
 scope because their objectives, evidence, and tolerance for error differ.
+
+# Agent Lifetimes and Delegation {#agent-lifetimes}
+
+Persistence, activation, and human supervision describe different
+properties of an Agent deployment. "Always-on" describes availability
+and continuity of responsibility; it does not imply continuous model
+execution, unlimited authority, or an absence of human review. Both
+persistent and ephemeral patterns use an Agent Harness to drive the
+Loop and enforce operational boundaries.
+
+## Human-Initiated Tasks
+
+In an interactive workflow, a human starts a session, supplies a Task,
+steers the work, and reviews its result. Interactive use of Claude Code
+{{CLAUDE-CODE-LOOP}} and Google Antigravity's `agy` command-line interface
+{{ANTIGRAVITY}} illustrates this pattern. The Agent can select tools and
+carry out many steps without a new prompt for every step. Human-driven
+therefore describes who initiates and directs the work, rather than
+requiring a human to choose every action.
+
+An ephemeral worker might receive "fix this failing test and prepare a
+patch", produce the patch, and stop. Saved instructions, files, and
+conversation history can support a later session without assigning the
+worker an ongoing duty to look for new failures. A session that runs for
+hours or can be resumed is not, for those reasons alone, a Persistent
+Agent.
+
+## Ongoing Delegation
+
+A Persistent Agent retains an ongoing responsibility, such as "monitor
+this project's test failures and prepare fixes within these limits".
+An activation mechanism, such as a schedule, incoming message, or event
+subscription, can initiate further work without a fresh human request
+for each Task. Grok Bot {{GROK-BOT}} and dots {{DOTS}} are examples of
+products presented as always-on agents that continue delegated work
+between conversations. These examples describe operating patterns, not
+fixed classifications of every mode a product supports.
+
+The persistent service can wait while idle, resume saved work, or launch
+an Ephemeral Agent Session for each failure. Its durable state may
+include its assigned responsibility, prior outcomes, pending work, and
+references to relevant artifacts. This state need not fit in one Context
+window. A stable identity can associate successive sessions with the
+same delegated role, while each session retains its own Session
+Identifier and Trajectory.
+
+## Describing a Deployment
+
+"Harness-driven" is not an alternative to "persistent": the Harness
+executes the Loop in both patterns. Likewise, persistence does not
+remove human responsibility, and ephemeral execution does not guarantee
+human supervision. A scheduler can start an ephemeral worker without a
+human present; a Persistent Agent can require approval before acting.
+A coding harness can participate in either pattern when combined with
+appropriate scheduling, durable state, and controls.
+
+Teams should describe these properties separately:
+
+- Lifetime: what ends a session, and whether a delegated responsibility
+  remains after it ends.
+- Activation: whether a human request, schedule, external event, or
+  another Agent starts work.
+- Continuity: what identity, instructions, artifacts, and pending work
+  survive, and how stale state is corrected.
+- Authority: which actions are preauthorized, which require approval,
+  and who can change or revoke that authority.
+- Termination: how to stop current work and disable future activation.
+
+For ongoing delegation, managers should define an owner, a bounded
+scope, resource budgets, escalation conditions, and a review cadence.
+Stopping one worker session is insufficient if a scheduler can start
+another. Revocation should cover future activation and delegated
+access, as well as active sessions. Audit records should connect each
+activation and resulting session to the responsibility and authority
+under which it ran. The identity guidance in {{intuitive-security}} and
+authority boundaries in {{scope-management}} apply across these
+lifetimes.
 
 # Evolving Roles in Agentic Product Delivery {#roles}
 
