@@ -156,6 +156,30 @@ informative:
     author:
       - org: Anthropic
     date: false
+  CLAUDE-CODE-LOOP:
+    title: "How Claude Code works"
+    target: https://code.claude.com/docs/en/how-claude-code-works
+    author:
+      - org: Anthropic
+    date: false
+  ANTIGRAVITY:
+    title: "Google Antigravity: Get started"
+    target: https://antigravity.google/docs/getting-started?tab=cli
+    author:
+      - org: Google
+    date: false
+  GROK-BOT:
+    title: "Introducing Grok Bot"
+    target: https://x.ai/news/introducing-grok-bot
+    author:
+      - org: xAI
+    date: 2026-08-11
+  DOTS:
+    title: "Introducing dots"
+    target: https://openai.com/index/introducing-dots/
+    author:
+      - org: OpenAI
+    date: 2026-09-29
   GPT-TERRA:
     title: "GPT"
     target: https://openai.com
@@ -168,6 +192,41 @@ informative:
     author:
       - org: OpenAI
     date: false
+
+  GARMISCH:
+    title: "Software Engineering: Report of a conference sponsored by the NATO Science Committee, Garmisch, Germany, 7th to 11th October 1968"
+    target: https://homepages.cs.ncl.ac.uk/brian.randell/NATO/nato1968.PDF
+    author:
+      - name: Peter Naur
+        role: editor
+      - name: Brian Randell
+        role: editor
+    date: 1969
+  SOFTWARE-FACTORIES:
+    title: "Software Factories: Assembling Applications with Patterns, Models, Frameworks, and Tools"
+    target: https://www.softwarefactories.com/TheBook.html
+    author:
+      - name: Jack Greenfield
+      - name: Keith Short
+    date: 2004
+  SPOTIFY-FLEET:
+    title: "Coding Is No Longer the Constraint: Scaling Developer Experience to Teams and Agents at Spotify"
+    target: https://engineering.atspotify.com/2026/6/code-with-claude-coding-is-no-longer-the-constraint
+    author:
+      - org: Spotify Engineering
+    date: 2026
+  STRONGDM-FACTORY:
+    title: "Software Factories And The Agentic Moment"
+    target: https://factory.strongdm.ai/
+    author:
+      - name: Justin McCarthy
+    date: 2026
+  LIGHT-DARK:
+    title: "Software Factories, Light and Dark"
+    target: https://addyosmani.com/blog/software-factories/
+    author:
+      - name: Addy Osmani
+    date: 2026
 
 ...
 
@@ -261,6 +320,19 @@ Agent Session:
   begins when an Agent is given a Task and ends when the work is
   complete or otherwise terminated. Multiple Agent Sessions may run in
   parallel, each progressing independent work.
+
+Persistent Agent:
+: An Agent with an ongoing delegated responsibility that survives an
+  individual Task or Agent Session. Durable state and an activation
+  mechanism allow it to continue or initiate authorized work between
+  human interactions. It may use multiple short-lived Agent Sessions;
+  persistence does not require a continuously running LLM invocation.
+
+Ephemeral Agent Session:
+: An Agent Session created for a bounded Task and terminated when that
+  Task completes or reaches another stopping condition. Its artifacts,
+  Trajectory, and selected state may outlive the session. Either a human
+  or another system, including a Persistent Agent, may initiate it.
 
 Agent Team:
 : A set of Agent Sessions that collaborate on related Tasks, typically
@@ -372,6 +444,14 @@ Agent Harness:
   The same LLM placed in different Agent Harnesses yields Agents with
   different capabilities and behavior; a Management Session and the
   worker sessions it coordinates may each run in their own harness.
+
+Software Factory:
+: In this document, a repeatable software delivery system in which
+  coding Agents do most of the implementation. The system takes a stream
+  of specified work and coordinates execution, verification, release,
+  and feedback. An Agent Harness runs an individual Agent Session;
+  the factory governs how work moves between sessions and into delivery.
+  See {{software-factory}}.
 
 Hook:
 : A configured callback that an Agent Harness runs at a defined point in
@@ -522,6 +602,83 @@ release, and the roles described in {{roles}}.  Other organizational
 functions, including executive decision-making and sales, are out of
 scope because their objectives, evidence, and tolerance for error differ.
 
+# Agent Lifetimes and Delegation {#agent-lifetimes}
+
+Persistence, activation, and human supervision describe different
+properties of an Agent deployment. "Always-on" describes availability
+and continuity of responsibility; it does not imply continuous model
+execution, unlimited authority, or an absence of human review. Both
+persistent and ephemeral patterns use an Agent Harness to drive the
+Loop and enforce operational boundaries.
+
+## Human-Initiated Tasks
+
+In an interactive workflow, a human starts a session, supplies a Task,
+steers the work, and reviews its result. Interactive use of Claude Code
+{{CLAUDE-CODE-LOOP}} and Google Antigravity's `agy` command-line interface
+{{ANTIGRAVITY}} illustrates this pattern. The Agent can select tools and
+carry out many steps without a new prompt for every step. Human-driven
+therefore describes who initiates and directs the work, rather than
+requiring a human to choose every action.
+
+An ephemeral worker might receive "fix this failing test and prepare a
+patch", produce the patch, and stop. Saved instructions, files, and
+conversation history can support a later session without assigning the
+worker an ongoing duty to look for new failures. A session that runs for
+hours or can be resumed is not, for those reasons alone, a Persistent
+Agent.
+
+## Ongoing Delegation
+
+A Persistent Agent retains an ongoing responsibility, such as "monitor
+this project's test failures and prepare fixes within these limits".
+An activation mechanism, such as a schedule, incoming message, or event
+subscription, can initiate further work without a fresh human request
+for each Task. Grok Bot {{GROK-BOT}} and dots {{DOTS}} are examples of
+products presented as always-on agents that continue delegated work
+between conversations. These examples describe operating patterns, not
+fixed classifications of every mode a product supports.
+
+The persistent service can wait while idle, resume saved work, or launch
+an Ephemeral Agent Session for each failure. Its durable state may
+include its assigned responsibility, prior outcomes, pending work, and
+references to relevant artifacts. This state need not fit in one Context
+window. A stable identity can associate successive sessions with the
+same delegated role, while each session retains its own Session
+Identifier and Trajectory.
+
+## Describing a Deployment
+
+"Harness-driven" is not an alternative to "persistent": the Harness
+executes the Loop in both patterns. Likewise, persistence does not
+remove human responsibility, and ephemeral execution does not guarantee
+human supervision. A scheduler can start an ephemeral worker without a
+human present; a Persistent Agent can require approval before acting.
+A coding harness can participate in either pattern when combined with
+appropriate scheduling, durable state, and controls.
+
+Teams should describe these properties separately:
+
+- Lifetime: what ends a session, and whether a delegated responsibility
+  remains after it ends.
+- Activation: whether a human request, schedule, external event, or
+  another Agent starts work.
+- Continuity: what identity, instructions, artifacts, and pending work
+  survive, and how stale state is corrected.
+- Authority: which actions are preauthorized, which require approval,
+  and who can change or revoke that authority.
+- Termination: how to stop current work and disable future activation.
+
+For ongoing delegation, managers should define an owner, a bounded
+scope, resource budgets, escalation conditions, and a review cadence.
+Stopping one worker session is insufficient if a scheduler can start
+another. Revocation should cover future activation and delegated
+access, as well as active sessions. Audit records should connect each
+activation and resulting session to the responsibility and authority
+under which it ran. The identity guidance in {{intuitive-security}} and
+authority boundaries in {{scope-management}} apply across these
+lifetimes.
+
 # Evolving Roles in Agentic Product Delivery {#roles}
 
 Agentic product delivery shifts human effort toward specifying intent,
@@ -591,6 +748,64 @@ and confines Agent access to the requirements of each Task and Bounded
 Context.  Agents may attempt to expand access when pursuing a Task.
 Controls deny unauthorized privilege escalation, monitor Trajectories for
 such attempts, and evaluate these behaviors before deployment.
+
+# The Software Factory Pattern {#software-factory}
+
+The factory metaphor predates AI coding Agents. In a working paper
+presented at the 1968 Garmisch software engineering conference,
+Robert Bemer described a controlled production environment that
+provided shared tooling for building, testing, and distributing
+software {{GARMISCH}}. In 2004, Greenfield and Short described a
+product-line approach that used models, patterns, and reusable
+frameworks to assemble related applications {{SOFTWARE-FACTORIES}}.
+The current pattern applies the principle of repeatable production to
+ongoing software changes, including work that cannot be reduced to a
+template.
+
+A Software Factory connects the following stages:
+
+1. Intake: An Issue Tracker or equivalent queue records the intended
+   outcome, scope, acceptance criteria, and responsible owner. A
+   conversation can initiate work, but the Task is recorded so another
+   session can continue or verify it.
+2. Execution: Each Agent Harness supplies versioned instructions, tools,
+   and relevant Context. Tasks can run in parallel with separate
+   checkouts and bounded permissions. A separate checkout limits
+   interference between changes; Sandboxing separately limits access
+   to files, processes, and the network.
+3. Verification: Tests, scenario Evals, security checks, and review
+   policy determine whether a change satisfies the Spec. The
+   implementation Agent may run checks, but cannot weaken its own
+   acceptance criteria or grant itself permission to ship.
+4. Release and feedback: An authorized release path ships accepted
+   changes and retains the link from Task to change, evidence, and
+   decision. Production monitoring and incidents can lead to rollback,
+   new Tasks, or changes to the Specs, Evals, and Harness.
+
+Spotify describes using Fleetshift to select and schedule migration
+targets across repositories while its Honk coding Agent implements the
+changes and returns pull requests {{SPOTIFY-FLEET}}. When Agents
+produce changes faster than reviewers and checks can verify them,
+dispatching more Tasks increases the backlog rather than delivery.
+A pull request records an implementation attempt, not a verified
+or shipped change.
+
+Osmani contrasts light and dark factories by the presence of human
+review {{LIGHT-DARK}}. In a light factory, people retain review or
+release decisions where judgment is needed. StrongDM describes a dark
+factory in which Agents iterate against independently maintained
+scenarios without routine human code review {{STRONGDM-FACTORY}}.
+These are choices about where to place gates, not different levels of
+accountability. Both depend on people owning the intent, criteria,
+operating boundaries, and incident response. A team can automate
+routine changes while keeping human approval for higher-risk ones.
+
+Continuous integration and delivery can provide the verification and
+release machinery. The factory extends that machinery upstream to
+intake and Agent execution and downstream to operational feedback. In
+this usage, a Software Factory describes how software is delivered;
+the term does not refer to infrastructure for training or serving AI
+models.
 
 # Agents on the Shared Message Bus
 
