@@ -551,64 +551,6 @@ release, and the roles described in {{roles}}.  Other organizational
 functions, including executive decision-making and sales, are out of
 scope because their objectives, evidence, and tolerance for error differ.
 
-# The Software Factory Pattern {#software-factory}
-
-The factory metaphor predates AI coding Agents. In a working paper
-presented at the 1968 Garmisch software engineering conference,
-Robert Bemer described a controlled production environment that
-provided shared tooling for building, testing, and distributing
-software {{GARMISCH}}. In 2004, Greenfield and Short described a
-product-line approach that used models, patterns, and reusable
-frameworks to assemble related applications {{SOFTWARE-FACTORIES}}.
-The current pattern applies the principle of repeatable production to
-ongoing software changes, including work that cannot be reduced to a
-template.
-
-A Software Factory connects the following stages:
-
-1. Intake: An Issue Tracker or equivalent queue records the intended
-   outcome, scope, acceptance criteria, and responsible owner. A
-   conversation can initiate work, but the Task is recorded so another
-   session can continue or verify it.
-2. Execution: Each Agent Harness supplies versioned instructions, tools,
-   and relevant Context. Tasks can run in parallel with separate
-   checkouts and bounded permissions. A separate checkout limits
-   interference between changes; Sandboxing separately limits access
-   to files, processes, and the network.
-3. Verification: Tests, scenario Evals, security checks, and review
-   policy determine whether a change satisfies the Spec. The
-   implementation Agent may run checks, but cannot weaken its own
-   acceptance criteria or grant itself permission to ship.
-4. Release and feedback: An authorized release path ships accepted
-   changes and retains the link from Task to change, evidence, and
-   decision. Production monitoring and incidents can lead to rollback,
-   new Tasks, or changes to the Specs, Evals, and Harness.
-
-Spotify describes using Fleetshift to select and schedule migration
-targets across repositories while its Honk coding Agent implements the
-changes and returns pull requests {{SPOTIFY-FLEET}}. When Agents
-produce changes faster than reviewers and checks can verify them,
-dispatching more Tasks increases the backlog rather than delivery.
-A pull request records an implementation attempt, not a verified
-or shipped change.
-
-Osmani contrasts light and dark factories by the presence of human
-review {{LIGHT-DARK}}. In a light factory, people retain review or
-release decisions where judgment is needed. StrongDM describes a dark
-factory in which Agents iterate against independently maintained
-scenarios without routine human code review {{STRONGDM-FACTORY}}.
-These are choices about where to place gates, not different levels of
-accountability. Both depend on people owning the intent, criteria,
-operating boundaries, and incident response. A team can automate
-routine changes while keeping human approval for higher-risk ones.
-
-Continuous integration and delivery can provide the verification and
-release machinery. The factory extends that machinery upstream to
-intake and Agent execution and downstream to operational feedback. In
-this usage, a Software Factory describes how software is delivered;
-the term does not refer to infrastructure for training or serving AI
-models.
-
 # Evolving Roles in Agentic Product Delivery {#roles}
 
 Agentic product delivery shifts human effort toward specifying intent,
@@ -678,6 +620,64 @@ and confines Agent access to the requirements of each Task and Bounded
 Context.  Agents may attempt to expand access when pursuing a Task.
 Controls deny unauthorized privilege escalation, monitor Trajectories for
 such attempts, and evaluate these behaviors before deployment.
+
+# The Software Factory Pattern {#software-factory}
+
+The factory metaphor predates AI coding Agents. In a working paper
+presented at the 1968 Garmisch software engineering conference,
+Robert Bemer described a controlled production environment that
+provided shared tooling for building, testing, and distributing
+software {{GARMISCH}}. In 2004, Greenfield and Short described a
+product-line approach that used models, patterns, and reusable
+frameworks to assemble related applications {{SOFTWARE-FACTORIES}}.
+The current pattern applies the principle of repeatable production to
+ongoing software changes, including work that cannot be reduced to a
+template.
+
+A Software Factory connects the following stages:
+
+1. Intake: An Issue Tracker or equivalent queue records the intended
+   outcome, scope, acceptance criteria, and responsible owner. A
+   conversation can initiate work, but the Task is recorded so another
+   session can continue or verify it.
+2. Execution: Each Agent Harness supplies versioned instructions, tools,
+   and relevant Context. Tasks can run in parallel with separate
+   checkouts and bounded permissions. A separate checkout limits
+   interference between changes; Sandboxing separately limits access
+   to files, processes, and the network.
+3. Verification: Tests, scenario Evals, security checks, and review
+   policy determine whether a change satisfies the Spec. The
+   implementation Agent may run checks, but cannot weaken its own
+   acceptance criteria or grant itself permission to ship.
+4. Release and feedback: An authorized release path ships accepted
+   changes and retains the link from Task to change, evidence, and
+   decision. Production monitoring and incidents can lead to rollback,
+   new Tasks, or changes to the Specs, Evals, and Harness.
+
+Spotify describes using Fleetshift to select and schedule migration
+targets across repositories while its Honk coding Agent implements the
+changes and returns pull requests {{SPOTIFY-FLEET}}. When Agents
+produce changes faster than reviewers and checks can verify them,
+dispatching more Tasks increases the backlog rather than delivery.
+A pull request records an implementation attempt, not a verified
+or shipped change.
+
+Osmani contrasts light and dark factories by the presence of human
+review {{LIGHT-DARK}}. In a light factory, people retain review or
+release decisions where judgment is needed. StrongDM describes a dark
+factory in which Agents iterate against independently maintained
+scenarios without routine human code review {{STRONGDM-FACTORY}}.
+These are choices about where to place gates, not different levels of
+accountability. Both depend on people owning the intent, criteria,
+operating boundaries, and incident response. A team can automate
+routine changes while keeping human approval for higher-risk ones.
+
+Continuous integration and delivery can provide the verification and
+release machinery. The factory extends that machinery upstream to
+intake and Agent execution and downstream to operational feedback. In
+this usage, a Software Factory describes how software is delivered;
+the term does not refer to infrastructure for training or serving AI
+models.
 
 # Agents on the Shared Message Bus
 
