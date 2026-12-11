@@ -1210,7 +1210,7 @@ private keys, and other secrets before recording or displaying
 Trajectories. Redaction SHOULD occur at multiple boundaries, including
 Prompt capture, Tool invocation logging, Tool output logging, and export.
 Organizations SHOULD avoid placing secrets in Prompts or ordinary Tool
-arguments. Where possible, an Agent Tool can accept an opaque reference
+arguments. Where possible, an Agent Tool SHOULD accept an opaque reference
 to a secret managed by a dedicated credential service, rather than
 plaintext secret material.
 
@@ -1298,7 +1298,7 @@ retained for a period appropriate to the risk of the action.
 
 For consequential actions, systems SHOULD produce an auditable binding
 between the action, the authorized identity, and the Agent that performed
-it. Human approval, where required, identifies the specific proposed
+it. Human approval, where required, SHOULD identify the specific proposed
 action and material scope rather than approving an open-ended Trajectory.
 Audit records SHOULD support reconstruction of events without indiscriminate
 retention of sensitive Prompt content or credentials.
@@ -1331,7 +1331,7 @@ or fraud conducted in a person's name.
 
 Agent-generated content SHOULD be clearly and consistently attributed to
 the Agent that produced it and, where applicable, to the human or service
-on whose behalf it acted. Attribution works best when it is visible at the point where
+on whose behalf it acted. Attribution SHOULD be visible at the point where
 a recipient encounters the content, rather than requiring inference from
 formatting or conversational context. Systems SHOULD distinguish automated
 publication from human review or approval.
