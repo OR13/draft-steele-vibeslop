@@ -92,20 +92,25 @@ Table of Contents
      11.2.  The Constitution
      11.3.  Specifying the Minimum Viable Product
      11.4.  Breaking Work into Steerable Chunks
-   12. Security Considerations
-     12.1.  Intuitive Security
-     12.2.  Mixing Information of Differing Sensitivity
-     12.3.  Excessive Delegation without Attenuation
-     12.4.  Credential Leakage in Trajectories
-     12.5.  Indirect Prompt Injection from Untrusted Content
-     12.6.  Supply Chain of Agent Tools and Agent Skills
-     12.7.  Auditability and Accountability of Agent Actions
-     12.8.  Acting Beyond an Operator's Authority
-     12.9.  Impersonation
-   13. IANA Considerations
-   14. References
-     14.1.  Normative References
-     14.2.  Informative References
+   12. Technical Debt and Quality Guardrails
+     12.1.  Recognizing Agent-Generated Technical Debt
+     12.2.  Reducing Agent-Generated Technical Debt
+     12.3.  Quality Guardrails
+     12.4.  Keeping Humans Responsible
+   13. Security Considerations
+     13.1.  Intuitive Security
+     13.2.  Mixing Information of Differing Sensitivity
+     13.3.  Excessive Delegation without Attenuation
+     13.4.  Credential Leakage in Trajectories
+     13.5.  Indirect Prompt Injection from Untrusted Content
+     13.6.  Supply Chain of Agent Tools and Agent Skills
+     13.7.  Auditability and Accountability of Agent Actions
+     13.8.  Acting Beyond an Operator's Authority
+     13.9.  Impersonation
+   14. IANA Considerations
+   15. References
+     15.1.  Normative References
+     15.2.  Informative References
    Acknowledgments
    Authors' Addresses
 
@@ -231,7 +236,7 @@ Table of Contents
       advertise tools.  The client exposes those tools alongside the
       Harness's built-in tools.  Server configuration determines the
       external information and actions available to the Agent and
-      introduces the supply-chain considerations in Section 12.6.
+      introduces the supply-chain considerations in Section 13.6.
 
    Session Identifier:  An identifier assigned when an Agent Session
       begins and recorded with its Trajectory.  It associates an
@@ -432,6 +437,18 @@ Table of Contents
       profiles inform how work and Context are presented to human
       participants.
 
+   Technical Debt:  The accumulated cost of earlier shortcuts,
+      omissions, or unreviewed output that makes later change slower,
+      riskier, or more expensive.  Agents can add Technical Debt faster
+      than people can review it, because generation costs less than
+      reading and integration.
+
+   Guardrail:  A check, constraint, or procedure that keeps Agent output
+      within defined quality, safety, or authority limits.  A Guardrail
+      is enforced outside the LLM, for example by an Eval, a Hook, a
+      review requirement, or Sandboxing, and does not rely on the
+      Agent's compliance.
+
    Vibeslop:  Output generated quickly by an Agent from loosely
       specified intent.  The term can describe either inadequate output
       presented as finished work or a preliminary artifact used to
@@ -527,8 +544,8 @@ Table of Contents
    another.  Revocation should cover future activation and delegated
    access, as well as active sessions.  Audit records should connect
    each activation and resulting session to the responsibility and
-   authority under which it ran.  The identity guidance in Section 12.1
-   and authority boundaries in Section 12.8 apply across these
+   authority under which it ran.  The identity guidance in Section 13.1
+   and authority boundaries in Section 13.8 apply across these
    lifetimes.
 
 5.  Evolving Roles in Agentic Product Delivery
@@ -673,7 +690,7 @@ Table of Contents
    Agents participate in existing organizational channels, including
    IRC, Slack, and Microsoft Teams.  They may use distinct identities or
    act on behalf of humans, introducing the impersonation risks
-   described in Section 12.9.
+   described in Section 13.9.
 
    Agents can collaborate through these channels by reading messages,
    addressing other Agents, and acting on replies.  This permits agent-
@@ -687,7 +704,7 @@ Table of Contents
 7.1.  Marking Agent-Generated Content
 
    Agents posting in human channels can create uncertainty about
-   authorship (Section 12.9).  One observed mitigation was a persistent
+   authorship (Section 13.9).  One observed mitigation was a persistent
    instruction to prefix messages with a distinctive marker.  The marker
    indicated Agent-generated content without requiring platform support.
 
@@ -723,7 +740,7 @@ Table of Contents
    party can copy it.  A marker is a cooperative signal and MUST NOT be
    relied upon as proof of authorship.  Authenticated identities,
    distinct Agent accounts, and protected message metadata provide the
-   platform controls described in Section 12.9.
+   platform controls described in Section 13.9.
 
    Durable provenance records, such as commit trailers, issue notes, and
    the Trajectory identifiers in Section 8, support later inspection of
@@ -785,7 +802,7 @@ Table of Contents
 
    The number and arrangement of sessions are illustrative.  Management
    Sessions may be nested, and workers may exchange work directly.
-   Section 12.8 and Section 12.5 discuss delegated authority and trust
+   Section 13.8 and Section 13.5 discuss delegated authority and trust
    in Context received from other sessions.
 
 8.1.  Single Agent Evals
@@ -848,7 +865,7 @@ Table of Contents
    time of writing [MCP-DIRECTORY].  Installation and view counts are
    proxies for use, not measurements of Tool invocation frequency.  Each
    Tool reads external content that can introduce indirect Prompt
-   injection (Section 12.5).
+   injection (Section 13.5).
 
    The Trajectory carries the Session Identifier.  The example
    universally unique identifier (UUID) aca20594-89e9-4a0b-
@@ -866,8 +883,8 @@ Table of Contents
    Task; explicit acceptance criteria make these checks easier to
    define.
 
-   Section 12.4 addresses sensitive information retained in
-   Trajectories.  Section 12.6 addresses risks from external Tools.
+   Section 13.4 addresses sensitive information retained in
+   Trajectories.  Section 13.6 addresses risks from external Tools.
 
 8.2.  Multi Agent Evals
 
@@ -940,7 +957,7 @@ Table of Contents
    *  session is the Session Identifier defined in Section 2.  The Agent
       Harness assigns it at session creation, independently of model
       behavior, the Prompt, or the Task.  Agent control over identifier
-      assignment creates a forgery risk (Section 12.9).
+      assignment creates a forgery risk (Section 13.9).
 
    *  prev identifies the predecessor session and establishes ordering.
       A2A provides related-task references through referenceTaskIds
@@ -955,9 +972,9 @@ Table of Contents
    Eval tooling can compare a tool-call trajectory with an expected
    sequence and report aggregate scores alongside response-matching
    metrics [ADK-EVAL].  Evaluating the chain can check whether each
-   stage had only the Tools it required (Section 12.8), identify Context
+   stage had only the Tools it required (Section 13.8), identify Context
    lost during a handoff, and detect whether untrusted content retrieved
-   by one session became instructions for another (Section 12.5).
+   by one session became instructions for another (Section 13.5).
 
    Handoff arrows represent dependencies.  A sub-agent may pass its
    result through shared state rather than a message [ADK].  The figure
@@ -1058,7 +1075,7 @@ Table of Contents
 
    The constitution belongs in each Agent Session's persistent Context.
    Task completion does not override it.  Critical rules should also be
-   enforced outside the LLM, as described in Section 12.2.
+   enforced outside the LLM, as described in Section 13.2.
 
 11.3.  Specifying the Minimum Viable Product
 
@@ -1081,7 +1098,104 @@ Table of Contents
    through a Walkthrough, and an opportunity to redirect subsequent
    work.
 
-12.  Security Considerations
+12.  Technical Debt and Quality Guardrails
+
+   Agents lower the cost of producing code, documents, and
+   configuration.  They do not lower the cost of understanding,
+   reviewing, and maintaining them.  Teams that measure progress by the
+   volume generated may therefore accumulate Technical Debt faster than
+   before, often without noticing.
+
+12.1.  Recognizing Agent-Generated Technical Debt
+
+   Common sources include duplicated logic generated in separate Agent
+   Sessions, plausible but unneeded abstractions, tests that restate the
+   implementation rather than the Spec, dependencies added without
+   review, and Context Rot in the Knowledge Base that leads later
+   Sessions to repeat earlier mistakes.  Vibeslop that was never
+   identified as preliminary is a further source.
+
+   Teams should record known Technical Debt in the Issue Tracker as
+   work, assign an owner, and review it each Iteration.  A Manager who
+   accepts a shortcut to reach a Walkthrough should record the decision
+   and the condition under which it will be revisited.
+
+12.2.  Reducing Agent-Generated Technical Debt
+
+   Teams should schedule removal of Technical Debt as planned work, not
+   as cleanup left to an Agent at the end of a Task.  Useful guidance
+   includes:
+
+   *  retiring stale, duplicated, or contradictory files in the
+      Knowledge Base and in persistent Context, since they cause Context
+      Rot;
+
+   *  removing generated comments that restate the code, narrate the
+      Agent's process, or refer to work that no longer exists;
+
+   *  confirming that each acceptance criterion and requirement in the
+      product requirements document is met, and met in the minimal way
+      that satisfies it, so that behavior nobody requested is removed
+      rather than documented;
+
+   *  deleting dead code, unused dependencies, and abandoned experiments
+      introduced during Loops that were later redirected;
+
+   *  recording what was removed and why in the Issue Tracker, so that
+      the decision can be audited.
+
+   A Walkthrough at the end of each Iteration is a natural point to
+   check these items.
+
+12.3.  Quality Guardrails
+
+   Teams should rely on Guardrails that run regardless of what the Agent
+   reports.  Examples include:
+
+   *  Evals that the Agent cannot modify in the same change that they
+      verify, so that completion cannot be satisfied by weakening the
+      check;
+
+   *  Hooks that run formatting, static analysis, and dependency checks
+      before work is proposed for review;
+
+   *  limits on the size of a change presented for human review, so that
+      reviewers can read what they approve;
+
+   *  required human approval for changes to the constitution, to
+      Guardrails, and to credentials or permissions;
+
+   *  Walkthroughs before dependent work begins, as described in
+      Breaking Work into Steerable Chunks.
+
+   Guardrails should be versioned and reviewed like other code.  An
+   Agent that proposes to relax a Guardrail is acting beyond its Task,
+   and the proposal should be routed to a human as described in
+   Section 13.8.
+
+12.4.  Keeping Humans Responsible
+
+   A named person remains accountable for each change that an Agent
+   produces.  Cultural practices that support this include:
+
+   *  treating review as skilled work that is planned and credited, not
+      as overhead to be reduced;
+
+   *  allowing reviewers to reject or defer output that they cannot
+      understand, without penalty for slowing delivery;
+
+   *  asking contributors to state what they verified themselves and
+      what an Agent produced, consistent with Section 7.1;
+
+   *  reviewing Trajectories after incidents to improve Context,
+      Guardrails, and Specs rather than to assign blame;
+
+   *  reporting rework and defects alongside throughput, so that speed
+      is not the only visible measure.
+
+   These practices complement the auditability measures in Section 13.
+
+13.  Security Considerations
 
    The techniques described in this document introduce security risks
    that follow from the way Agents assemble, retain, and act on Context.
@@ -1091,7 +1205,7 @@ Table of Contents
    section describes significant risks and corresponding mitigations for
    organizations adopting agentic product delivery.
 
-12.1.  Intuitive Security
+13.1.  Intuitive Security
 
    In addition to sandboxing and Hooks, security depends on operators
    understanding the capabilities of the Agents they rely on.  A
@@ -1138,7 +1252,7 @@ Table of Contents
    sandboxing, Hooks, least privilege, and independent review remain
    necessary where the Task requires them.
 
-12.2.  Mixing Information of Differing Sensitivity
+13.2.  Mixing Information of Differing Sensitivity
 
    An Agent may assemble Context from files, Agent Tool results, an
    Issue Tracker, a Shared Message Bus, a Knowledge Base, and prior
@@ -1173,7 +1287,7 @@ Table of Contents
    that the intended audience is authorized for all included
    information.
 
-12.3.  Excessive Delegation without Attenuation
+13.3.  Excessive Delegation without Attenuation
 
    Delegation to an Agent is often implemented by granting the Agent the
    same credentials, access, and authority held by the delegating human.
@@ -1205,7 +1319,7 @@ Table of Contents
    and recovery of changes made by a compromised or malfunctioning
    Agent.
 
-12.4.  Credential Leakage in Trajectories
+13.4.  Credential Leakage in Trajectories
 
    A Trajectory can record Prompts, model output, Agent Tool
    invocations, Tool output, and observations from an Agent Session.
@@ -1231,12 +1345,12 @@ Table of Contents
 
    Trajectories that might contain secrets MUST be treated as sensitive
    artifacts, subject to the classification and handling described in
-   Section 12.2.  Access SHOULD be limited, retention periods SHOULD be
+   Section 13.2.  Access SHOULD be limited, retention periods SHOULD be
    minimized, and sharing for debugging or Eval SHOULD use sanitized
    copies.  Short-lived, scoped credentials and effective revocation
    reduce the impact of any credential that escapes these controls.
 
-12.5.  Indirect Prompt Injection from Untrusted Content
+13.5.  Indirect Prompt Injection from Untrusted Content
 
    Content retrieved from an Issue Tracker, Knowledge Base, repository,
    document, web page, or Agent Tool can contain instructions directed
@@ -1266,7 +1380,7 @@ Table of Contents
    Evals SHOULD include representative indirect Prompt injection cases
    for each Agent Skill and Agent Tool combination.
 
-12.6.  Supply Chain of Agent Tools and Agent Skills
+13.6.  Supply Chain of Agent Tools and Agent Skills
 
    An Agent Tool or Agent Skill can influence an Agent's behavior,
    access organizational data, or execute actions on behalf of an Agent
@@ -1296,7 +1410,7 @@ Table of Contents
    provide a rapid disablement mechanism for compromised Tools and
    Skills.
 
-12.7.  Auditability and Accountability of Agent Actions
+13.7.  Auditability and Accountability of Agent Actions
 
    Agentic product delivery can distribute a Task across multiple
    Agents, human reviewers, Agent Tools, and a Shared Message Bus.
@@ -1323,7 +1437,7 @@ Table of Contents
    reconstruction of events without indiscriminate retention of
    sensitive Prompt content or credentials.
 
-12.8.  Acting Beyond an Operator's Authority
+13.8.  Acting Beyond an Operator's Authority
 
    An Agent may have access or capabilities beyond its operator's
    authority or expertise.  A Management Session may span several
@@ -1339,9 +1453,9 @@ Table of Contents
    not protect against adversarial behavior.  It supplements the least-
    privilege and separate-approval controls described above; Prompt
    instructions alone do not enforce authority boundaries
-   (Section 12.2).
+   (Section 13.2).
 
-12.9.  Impersonation
+13.9.  Impersonation
 
    An Agent can produce fluent and confident content in the voice of a
    specific person.  On a Shared Message Bus, where humans and Agents
@@ -1370,13 +1484,13 @@ Table of Contents
    suspected impersonation, unmarked model-generated content, or misuse
    of an Agent identity.
 
-13.  IANA Considerations
+14.  IANA Considerations
 
    This document has no IANA actions.
 
-14.  References
+15.  References
 
-14.1.  Normative References
+15.1.  Normative References
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -1387,7 +1501,7 @@ Table of Contents
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
-14.2.  Informative References
+15.2.  Informative References
 
    [A2A]      A2A Project, "Agent2Agent (A2A) Protocol Specification",
               <https://a2a-protocol.org/latest/specification/>.
