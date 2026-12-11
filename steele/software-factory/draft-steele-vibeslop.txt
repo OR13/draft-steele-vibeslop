@@ -5,7 +5,7 @@
 Network Working Group                                          O. Steele
 Internet-Draft                                                M. Lavelle
 Intended status: Informational                              Tradeverifyd
-Expires: 3 June 2027                                    30 November 2026
+Expires: 14 June 2027                                   11 December 2026
 
 
                           Vibeslop Confessions
@@ -46,7 +46,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 June 2027.
+   This Internet-Draft will expire on 14 June 2027.
 
 Copyright Notice
 
@@ -67,14 +67,14 @@ Table of Contents
    1.  Introduction
    2.  Terminology
    3.  Scope
-   4.  The Software Factory Pattern
-   5.  Evolving Roles in Agentic Product Delivery
-     5.1.  Product Manager
-     5.2.  Design Manager
-     5.3.  Account Manager
-     5.4.  Engineering Manager
-     5.5.  Operations Manager
-     5.6.  Security Manager
+   4.  Evolving Roles in Agentic Product Delivery
+     4.1.  Product Manager
+     4.2.  Design Manager
+     4.3.  Account Manager
+     4.4.  Engineering Manager
+     4.5.  Operations Manager
+     4.6.  Security Manager
+   5.  The Software Factory Pattern
    6.  Agents on the Shared Message Bus
      6.1.  Marking Agent-Generated Content
    7.  Context Flows
@@ -294,7 +294,7 @@ Table of Contents
       system takes a stream of specified work and coordinates execution,
       verification, release, and feedback.  An Agent Harness runs an
       individual Agent Session; the factory governs how work moves
-      between sessions and into delivery.  See Section 4.
+      between sessions and into delivery.  See Section 5.
 
    Hook:  A configured callback that an Agent Harness runs at a defined
       point in an Agent Session, such as before or after an Agent Tool
@@ -421,12 +421,88 @@ Table of Contents
 3.  Scope
 
    This document covers software product delivery: design,
-   implementation, release, and the roles described in Section 5.  Other
+   implementation, release, and the roles described in Section 4.  Other
    organizational functions, including executive decision-making and
    sales, are out of scope because their objectives, evidence, and
    tolerance for error differ.
 
-4.  The Software Factory Pattern
+4.  Evolving Roles in Agentic Product Delivery
+
+   Agentic product delivery shifts human effort toward specifying
+   intent, gathering Context, and reviewing Agent output.  Each role may
+   use Agent Teams, Walkthroughs, and Management Sessions.  This section
+   describes the responsibilities of established roles under these
+   practices.
+
+   A shared Ubiquitous Language [DDD] provides consistent terms for
+   Specs, Prompts, and Context.  Bounded Contexts define where those
+   terms apply; work that crosses a boundary requires explicit
+   translation.
+
+4.1.  Product Manager
+
+   The Product Manager authors and maintains Specs, prioritizes
+   outcomes, and gathers human judgment through Context Farming.  Jobs
+   to Be Done relates requirements to customer outcomes.  Preliminary
+   artifacts can elicit feedback before detailed implementation.  The
+   Product Manager maintains consistency between the Spec's vocabulary
+   and customer goals.
+
+4.2.  Design Manager
+
+   The Design Manager specifies design intent and evaluates generated
+   interfaces through Design Review Links and Walkthroughs.  Feedback
+   becomes Context for subsequent Agent Sessions.  The role maintains
+   Evals for experience quality and reviews output for usability and
+   consistency with the intended design.
+
+4.3.  Account Manager
+
+   The Account Manager translates customer goals and feedback into Specs
+   and manages expectations about delivery status.  On a Shared Message
+   Bus, the role coordinates customer participants, delivery teams, and
+   their Agents, and distinguishes preliminary artifacts from completed
+   work.  This requires reconciling customer terminology with the team's
+   Ubiquitous Language.
+
+4.4.  Engineering Manager
+
+   The Engineering Manager maintains the domain model, Ubiquitous
+   Language, and Bounded Contexts expressed in Specs and code.  These
+   define consistent terms and boundaries for specialized Agent
+   Sessions.
+
+   The role also maintains Agent Tools and Agent Skills, configures the
+   Agent Harness and Loop, develops Evals, reviews Trajectories, and
+   manages Context Rot and Context Pollution.  It defines how
+   information and terms are translated between Bounded Contexts.
+
+4.5.  Operations Manager
+
+   The Operations Manager provisions and monitors the systems used for
+   agentic delivery.  Usage records associate humans with the Agents and
+   models they invoke.
+
+   The role measures Token consumption and cost per Iteration, feature,
+   Spec, or Agent Team.  Delivery cost includes the Issue Tracker,
+   Shared Message Bus, and remote model services as well as Token
+   consumption.
+
+4.6.  Security Manager
+
+   All roles make security-relevant decisions and require appropriate
+   training.  The Security Manager maintains identity and access
+   management for humans and Agents, including credential issuance,
+   scoping, rotation, and revocation.
+
+   The role defines and automates access policies, applies least
+   privilege, and confines Agent access to the requirements of each Task
+   and Bounded Context.  Agents may attempt to expand access when
+   pursuing a Task.  Controls deny unauthorized privilege escalation,
+   monitor Trajectories for such attempts, and evaluate these behaviors
+   before deployment.
+
+5.  The Software Factory Pattern
 
    The factory metaphor predates AI coding Agents.  In a working paper
    presented at the 1968 Garmisch software engineering conference,
@@ -486,82 +562,6 @@ Table of Contents
    In this usage, a Software Factory describes how software is
    delivered; the term does not refer to infrastructure for training or
    serving AI models.
-
-5.  Evolving Roles in Agentic Product Delivery
-
-   Agentic product delivery shifts human effort toward specifying
-   intent, gathering Context, and reviewing Agent output.  Each role may
-   use Agent Teams, Walkthroughs, and Management Sessions.  This section
-   describes the responsibilities of established roles under these
-   practices.
-
-   A shared Ubiquitous Language [DDD] provides consistent terms for
-   Specs, Prompts, and Context.  Bounded Contexts define where those
-   terms apply; work that crosses a boundary requires explicit
-   translation.
-
-5.1.  Product Manager
-
-   The Product Manager authors and maintains Specs, prioritizes
-   outcomes, and gathers human judgment through Context Farming.  Jobs
-   to Be Done relates requirements to customer outcomes.  Preliminary
-   artifacts can elicit feedback before detailed implementation.  The
-   Product Manager maintains consistency between the Spec's vocabulary
-   and customer goals.
-
-5.2.  Design Manager
-
-   The Design Manager specifies design intent and evaluates generated
-   interfaces through Design Review Links and Walkthroughs.  Feedback
-   becomes Context for subsequent Agent Sessions.  The role maintains
-   Evals for experience quality and reviews output for usability and
-   consistency with the intended design.
-
-5.3.  Account Manager
-
-   The Account Manager translates customer goals and feedback into Specs
-   and manages expectations about delivery status.  On a Shared Message
-   Bus, the role coordinates customer participants, delivery teams, and
-   their Agents, and distinguishes preliminary artifacts from completed
-   work.  This requires reconciling customer terminology with the team's
-   Ubiquitous Language.
-
-5.4.  Engineering Manager
-
-   The Engineering Manager maintains the domain model, Ubiquitous
-   Language, and Bounded Contexts expressed in Specs and code.  These
-   define consistent terms and boundaries for specialized Agent
-   Sessions.
-
-   The role also maintains Agent Tools and Agent Skills, configures the
-   Agent Harness and Loop, develops Evals, reviews Trajectories, and
-   manages Context Rot and Context Pollution.  It defines how
-   information and terms are translated between Bounded Contexts.
-
-5.5.  Operations Manager
-
-   The Operations Manager provisions and monitors the systems used for
-   agentic delivery.  Usage records associate humans with the Agents and
-   models they invoke.
-
-   The role measures Token consumption and cost per Iteration, feature,
-   Spec, or Agent Team.  Delivery cost includes the Issue Tracker,
-   Shared Message Bus, and remote model services as well as Token
-   consumption.
-
-5.6.  Security Manager
-
-   All roles make security-relevant decisions and require appropriate
-   training.  The Security Manager maintains identity and access
-   management for humans and Agents, including credential issuance,
-   scoping, rotation, and revocation.
-
-   The role defines and automates access policies, applies least
-   privilege, and confines Agent access to the requirements of each Task
-   and Bounded Context.  Agents may attempt to expand access when
-   pursuing a Task.  Controls deny unauthorized privilege escalation,
-   monitor Trajectories for such attempts, and evaluate these behaviors
-   before deployment.
 
 6.  Agents on the Shared Message Bus
 
