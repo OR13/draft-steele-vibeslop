@@ -38,3 +38,12 @@ draft-steele-vibeslop.xml: | aasvg-installed
 aasvg-installed:
 	@command -v aasvg >/dev/null 2>&1 || \
 	    npm install -g -q aasvg@$(AASVG_VERSION)
+
+# Run after i-d-template generates every index and before its publish recipe.
+# Keep discovery metadata out of the RFC submission HTML and XML.
+.PHONY: site-discovery
+site-discovery: $(GHPAGES_ALL)
+	python3 scripts/site_discovery.py "$(GHPAGES_ROOT)"
+	git -C "$(GHPAGES_ROOT)" add -- '*.html' sitemap.xml
+
+ghpages: site-discovery
