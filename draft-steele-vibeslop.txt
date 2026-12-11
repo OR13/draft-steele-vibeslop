@@ -5,7 +5,7 @@
 Network Working Group                                          O. Steele
 Internet-Draft                                                M. Lavelle
 Intended status: Informational                              Tradeverifyd
-Expires: 16 March 2027                                 12 September 2026
+Expires: 14 June 2027                                   11 December 2026
 
 
                           Vibeslop Confessions
@@ -46,7 +46,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 16 March 2027.
+   This Internet-Draft will expire on 14 June 2027.
 
 Copyright Notice
 
@@ -74,32 +74,33 @@ Table of Contents
      4.4.  Engineering Manager
      4.5.  Operations Manager
      4.6.  Security Manager
-   5.  Agents on the Shared Message Bus
-     5.1.  Marking Agent-Generated Content
-   6.  Context Flows
-     6.1.  Single Agent Evals
-     6.2.  Multi Agent Evals
-   7.  Managing Your Agent
-   8.  Managing Your People
-   9.  Starting a New Project
-     9.1.  Establishing the Agent Harness
-     9.2.  The Constitution
-     9.3.  Specifying the MVP
-     9.4.  Breaking Work into Steerable Chunks
-   10. Security Considerations
-     10.1.  Intuitive Security
-     10.2.  Mixing Information of Differing Sensitivity
-     10.3.  Excessive Delegation Without Attenuation
-     10.4.  Credential Leakage in Trajectories
-     10.5.  Indirect Prompt Injection from Untrusted Content
-     10.6.  Supply Chain of Agent Tools and Agent Skills
-     10.7.  Auditability and Accountability of Agent Actions
-     10.8.  Acting Beyond an Operator's Authority
-     10.9.  Impersonation
-   11. IANA Considerations
-   12. References
-     12.1.  Normative References
-     12.2.  Informative References
+   5.  The Software Factory Pattern
+   6.  Agents on the Shared Message Bus
+     6.1.  Marking Agent-Generated Content
+   7.  Context Flows
+     7.1.  Single Agent Evals
+     7.2.  Multi Agent Evals
+   8.  Managing Your Agent
+   9.  Managing Your People
+   10. Starting a New Project
+     10.1.  Establishing the Agent Harness
+     10.2.  The Constitution
+     10.3.  Specifying the MVP
+     10.4.  Breaking Work into Steerable Chunks
+   11. Security Considerations
+     11.1.  Intuitive Security
+     11.2.  Mixing Information of Differing Sensitivity
+     11.3.  Excessive Delegation Without Attenuation
+     11.4.  Credential Leakage in Trajectories
+     11.5.  Indirect Prompt Injection from Untrusted Content
+     11.6.  Supply Chain of Agent Tools and Agent Skills
+     11.7.  Auditability and Accountability of Agent Actions
+     11.8.  Acting Beyond an Operator's Authority
+     11.9.  Impersonation
+   12. IANA Considerations
+   13. References
+     13.1.  Normative References
+     13.2.  Informative References
    Acknowledgments
    Authors' Addresses
 
@@ -212,7 +213,7 @@ Table of Contents
       advertise tools.  The client exposes those tools alongside the
       Harness's built-in tools.  Server configuration determines the
       external information and actions available to the Agent and
-      introduces the supply-chain considerations in Section 10.6.
+      introduces the supply-chain considerations in Section 11.6.
 
    Session Identifier:  An identifier assigned when an Agent Session
       begins and recorded with its Trajectory.  It associates an
@@ -287,6 +288,13 @@ Table of Contents
       different Agent Harnesses yields Agents with different
       capabilities and behavior; a Management Session and the worker
       sessions it coordinates may each run in their own harness.
+
+   Software Factory:  In this document, a repeatable software delivery
+      system in which coding Agents do most of the implementation.  The
+      system takes a stream of specified work and coordinates execution,
+      verification, release, and feedback.  An Agent Harness runs an
+      individual Agent Session; the factory governs how work moves
+      between sessions and into delivery.  See Section 5.
 
    Hook:  A configured callback that an Agent Harness runs at a defined
       point in an Agent Session, such as before or after an Agent Tool
@@ -494,12 +502,73 @@ Table of Contents
    monitor Trajectories for such attempts, and evaluate these behaviors
    before deployment.
 
-5.  Agents on the Shared Message Bus
+5.  The Software Factory Pattern
+
+   The factory metaphor predates AI coding Agents.  In a working paper
+   presented at the 1968 Garmisch software engineering conference,
+   Robert Bemer described a controlled production environment that
+   provided shared tooling for building, testing, and distributing
+   software [GARMISCH].  In 2004, Greenfield and Short described a
+   product-line approach that used models, patterns, and reusable
+   frameworks to assemble related applications [SOFTWARE-FACTORIES].
+   The current pattern applies the principle of repeatable production to
+   ongoing software changes, including work that cannot be reduced to a
+   template.
+
+   A Software Factory connects the following stages:
+
+   1.  Intake: An Issue Tracker or equivalent queue records the intended
+       outcome, scope, acceptance criteria, and responsible owner.  A
+       conversation can initiate work, but the Task is recorded so
+       another session can continue or verify it.
+
+   2.  Execution: Each Agent Harness supplies versioned instructions,
+       tools, and relevant Context.  Tasks can run in parallel with
+       separate checkouts and bounded permissions.  A separate checkout
+       limits interference between changes; Sandboxing separately limits
+       access to files, processes, and the network.
+
+   3.  Verification: Tests, scenario Evals, security checks, and review
+       policy determine whether a change satisfies the Spec.  The
+       implementation Agent may run checks, but cannot weaken its own
+       acceptance criteria or grant itself permission to ship.
+
+   4.  Release and feedback: An authorized release path ships accepted
+       changes and retains the link from Task to change, evidence, and
+       decision.  Production monitoring and incidents can lead to
+       rollback, new Tasks, or changes to the Specs, Evals, and Harness.
+
+   Spotify describes using Fleetshift to select and schedule migration
+   targets across repositories while its Honk coding Agent implements
+   the changes and returns pull requests [SPOTIFY-FLEET].  When Agents
+   produce changes faster than reviewers and checks can verify them,
+   dispatching more Tasks increases the backlog rather than delivery.  A
+   pull request records an implementation attempt, not a verified or
+   shipped change.
+
+   Osmani contrasts light and dark factories by the presence of human
+   review [LIGHT-DARK].  In a light factory, people retain review or
+   release decisions where judgment is needed.  StrongDM describes a
+   dark factory in which Agents iterate against independently maintained
+   scenarios without routine human code review [STRONGDM-FACTORY].
+   These are choices about where to place gates, not different levels of
+   accountability.  Both depend on people owning the intent, criteria,
+   operating boundaries, and incident response.  A team can automate
+   routine changes while keeping human approval for higher-risk ones.
+
+   Continuous integration and delivery can provide the verification and
+   release machinery.  The factory extends that machinery upstream to
+   intake and Agent execution and downstream to operational feedback.
+   In this usage, a Software Factory describes how software is
+   delivered; the term does not refer to infrastructure for training or
+   serving AI models.
+
+6.  Agents on the Shared Message Bus
 
    Agents participate in existing organizational channels, including
    IRC, Slack, and Microsoft Teams.  They may use distinct identities or
    act on behalf of humans, introducing the impersonation risks
-   described in Section 10.9.
+   described in Section 11.9.
 
    Agents can collaborate through these channels by reading messages,
    addressing other Agents, and acting on replies.  This permits agent-
@@ -510,10 +579,10 @@ Table of Contents
    alert fatigue associated with message volume by concentrating
    requests for human judgment.
 
-5.1.  Marking Agent-Generated Content
+6.1.  Marking Agent-Generated Content
 
    Agents posting in human channels can create uncertainty about
-   authorship (Section 10.9).  One observed mitigation was a persistent
+   authorship (Section 11.9).  One observed mitigation was a persistent
    instruction to prefix messages with a distinctive marker.  The marker
    indicated Agent-generated content without requiring platform support.
 
@@ -549,15 +618,15 @@ Table of Contents
    party can copy it.  A marker is a cooperative signal and MUST NOT be
    relied upon as proof of authorship.  Authenticated identities,
    distinct Agent accounts, and protected message metadata provide the
-   platform controls described in Section 10.9.
+   platform controls described in Section 11.9.
 
    Durable provenance records, such as commit trailers, issue notes, and
-   the Trajectory identifiers in Section 6, support later inspection of
+   the Trajectory identifiers in Section 7, support later inspection of
    an artifact's origin.  The Acknowledgments record such information
    for this document.  These records complement attribution at the point
    of use.
 
-6.  Context Flows
+7.  Context Flows
 
    Figure 1 shows Context flow among humans, shared venues, a Management
    Session, and its worker Agent Sessions, using the terms in Section 2.
@@ -611,10 +680,10 @@ Table of Contents
 
    The number and arrangement of sessions are illustrative.  Management
    Sessions may be nested, and workers may exchange work directly.
-   Section 10.8 and Section 10.5 discuss delegated authority and trust
+   Section 11.8 and Section 11.5 discuss delegated authority and trust
    in Context received from other sessions.
 
-6.1.  Single Agent Evals
+7.1.  Single Agent Evals
 
    Figure 2 narrows the view from a team to one Agent Session, and shows
    how a Task, the Agent Reasoning and Agent Tools that serve it, the
@@ -674,7 +743,7 @@ Table of Contents
    time of writing [MCP-DIRECTORY].  Installation and view counts are
    proxies for use, not measurements of Tool invocation frequency.  Each
    Tool reads external content that can introduce indirect Prompt
-   injection (Section 10.5).
+   injection (Section 11.5).
 
    The Trajectory carries the Session Identifier.  The example UUID
    aca20594-89e9-4a0b-b1a3-28e80e3e5540 identifies both the session and
@@ -691,10 +760,10 @@ Table of Contents
    Task; explicit acceptance criteria make these checks easier to
    define.
 
-   Section 10.4 addresses sensitive information retained in
-   Trajectories.  Section 10.6 addresses risks from external Tools.
+   Section 11.4 addresses sensitive information retained in
+   Trajectories.  Section 11.6 addresses risks from external Tools.
 
-6.2.  Multi Agent Evals
+7.2.  Multi Agent Evals
 
    Figure 2 showed one Agent Session holding three tools.  Figure 3
    distributes those tools across three sessions invoked in sequence,
@@ -764,7 +833,7 @@ Table of Contents
    *  session is the Session Identifier defined in Section 2.  The Agent
       Harness assigns it at session creation, independently of model
       behavior, the Prompt, or the Task.  Agent control over identifier
-      assignment creates a forgery risk (Section 10.9).
+      assignment creates a forgery risk (Section 11.9).
 
    *  prev identifies the predecessor session and establishes ordering.
       A2A provides related-task references through referenceTaskIds
@@ -779,9 +848,9 @@ Table of Contents
    Eval tooling can compare a tool-call trajectory with an expected
    sequence and report aggregate scores alongside response-matching
    metrics [ADK-EVAL].  Evaluating the chain can check whether each
-   stage had only the Tools it required (Section 10.8), identify Context
+   stage had only the Tools it required (Section 11.8), identify Context
    lost during a handoff, and detect whether untrusted content retrieved
-   by one session became instructions for another (Section 10.5).
+   by one session became instructions for another (Section 11.5).
 
    Handoff arrows represent dependencies.  A sub-agent may pass its
    result through shared state rather than a message [ADK].  The figure
@@ -789,7 +858,7 @@ Table of Contents
    of invalid intermediate results [EFFECTIVE-AGENTS].  Evals should
    also assess these gates.
 
-7.  Managing Your Agent
+8.  Managing Your Agent
 
    Managers should provide persistent Context describing their role,
    responsibilities, and goals, and update it as these change.  At a
@@ -817,7 +886,7 @@ Table of Contents
    concise requests focused on a decision.  Such Context helps an Agent
    adapt communications to recipients.
 
-8.  Managing Your People
+9.  Managing Your People
 
    Agents can assist managers by drafting communications, preparing one-
    on-one meetings, summarizing parallel work, tracking goals, and
@@ -851,12 +920,12 @@ Table of Contents
    assesses.  Clear expectations help candidates and staff evaluate
    their suitability for the work.
 
-9.  Starting a New Project
+10.  Starting a New Project
 
    Before assigning Tasks, establish the Agent environment, persistent
    rules, and review process.
 
-9.1.  Establishing the Agent Harness
+10.1.  Establishing the Agent Harness
 
    Configure the Agent Harness to provide the required LLMs, Agent
    Tools, Agent Skills, Loop behavior, and session isolation.  Before
@@ -872,7 +941,7 @@ Table of Contents
    through the Knowledge Base.  Define ownership and procedures for
    adding, updating, and retiring material to limit Context Rot.
 
-9.2.  The Constitution
+10.2.  The Constitution
 
    Before assigning Tasks, the team should define a constitution:
    persistent rules that apply regardless of the Task.  Examples include
@@ -881,9 +950,9 @@ Table of Contents
 
    The constitution belongs in each Agent Session's persistent Context.
    Task completion does not override it.  Critical rules should also be
-   enforced outside the LLM, as described in Section 10.2.
+   enforced outside the LLM, as described in Section 11.2.
 
-9.3.  Specifying the MVP
+10.3.  Specifying the MVP
 
    Define a Spec for the minimum viable product (MVP): the smallest
    version that supports useful evaluation by users.  The Spec is ready
@@ -894,7 +963,7 @@ Table of Contents
    Evals that the Agent can run.  These criteria reduce premature
    termination and unnecessary work.
 
-9.4.  Breaking Work into Steerable Chunks
+10.4.  Breaking Work into Steerable Chunks
 
    Divide work into increments small enough for human review.  Review
    decisions before implementing dependent work, when correction costs
@@ -904,7 +973,7 @@ Table of Contents
    through a Walkthrough, and an opportunity to redirect subsequent
    work.
 
-10.  Security Considerations
+11.  Security Considerations
 
    The techniques described in this document introduce security risks
    that follow from the way Agents assemble, retain, and act on Context.
@@ -914,7 +983,7 @@ Table of Contents
    section describes significant risks and corresponding mitigations for
    organizations adopting agentic product delivery.
 
-10.1.  Intuitive Security
+11.1.  Intuitive Security
 
    In addition to sandboxing and Hooks, security depends on operators
    understanding the capabilities of the Agents they rely on.  A
@@ -961,7 +1030,7 @@ Table of Contents
    sandboxing, Hooks, least privilege, and independent review remain
    necessary where the Task requires them.
 
-10.2.  Mixing Information of Differing Sensitivity
+11.2.  Mixing Information of Differing Sensitivity
 
    An Agent may assemble Context from files, Agent Tool results, an
    Issue Tracker, a Shared Message Bus, a Knowledge Base, and prior
@@ -996,7 +1065,7 @@ Table of Contents
    that the intended audience is authorized for all included
    information.
 
-10.3.  Excessive Delegation Without Attenuation
+11.3.  Excessive Delegation Without Attenuation
 
    Delegation to an Agent is often implemented by granting the Agent the
    same credentials, access, and authority held by the delegating human.
@@ -1028,7 +1097,7 @@ Table of Contents
    and recovery of changes made by a compromised or malfunctioning
    Agent.
 
-10.4.  Credential Leakage in Trajectories
+11.4.  Credential Leakage in Trajectories
 
    A Trajectory can record Prompts, model output, Agent Tool
    invocations, Tool output, and observations from an Agent Session.
@@ -1054,12 +1123,12 @@ Table of Contents
 
    Trajectories that might contain secrets MUST be treated as sensitive
    artifacts, subject to the classification and handling described in
-   Section 10.2.  Access SHOULD be limited, retention periods SHOULD be
+   Section 11.2.  Access SHOULD be limited, retention periods SHOULD be
    minimized, and sharing for debugging or Eval SHOULD use sanitized
    copies.  Short-lived, scoped credentials and effective revocation
    reduce the impact of any credential that escapes these controls.
 
-10.5.  Indirect Prompt Injection from Untrusted Content
+11.5.  Indirect Prompt Injection from Untrusted Content
 
    Content retrieved from an Issue Tracker, Knowledge Base, repository,
    document, web page, or Agent Tool can contain instructions directed
@@ -1089,7 +1158,7 @@ Table of Contents
    Evals SHOULD include representative indirect Prompt injection cases
    for each Agent Skill and Agent Tool combination.
 
-10.6.  Supply Chain of Agent Tools and Agent Skills
+11.6.  Supply Chain of Agent Tools and Agent Skills
 
    An Agent Tool or Agent Skill can influence an Agent's behavior,
    access organizational data, or execute actions on behalf of an Agent
@@ -1119,7 +1188,7 @@ Table of Contents
    provide a rapid disablement mechanism for compromised Tools and
    Skills.
 
-10.7.  Auditability and Accountability of Agent Actions
+11.7.  Auditability and Accountability of Agent Actions
 
    Agentic product delivery can distribute a Task across multiple
    Agents, human reviewers, Agent Tools, and a Shared Message Bus.
@@ -1146,7 +1215,7 @@ Table of Contents
    reconstruction of events without indiscriminate retention of
    sensitive Prompt content or credentials.
 
-10.8.  Acting Beyond an Operator's Authority
+11.8.  Acting Beyond an Operator's Authority
 
    An Agent may have access or capabilities beyond its operator's
    authority or expertise.  A Management Session may span several
@@ -1162,9 +1231,9 @@ Table of Contents
    not protect against adversarial behavior.  It supplements the least-
    privilege and separate-approval controls described above; Prompt
    instructions alone do not enforce authority boundaries
-   (Section 10.2).
+   (Section 11.2).
 
-10.9.  Impersonation
+11.9.  Impersonation
 
    An Agent can produce fluent and confident content in the voice of a
    specific person.  On a Shared Message Bus, where humans and Agents
@@ -1193,13 +1262,13 @@ Table of Contents
    suspected impersonation, unmarked model-generated content, or misuse
    of an Agent identity.
 
-11.  IANA Considerations
+12.  IANA Considerations
 
    This document has no IANA actions.
 
-12.  References
+13.  References
 
-12.1.  Normative References
+13.1.  Normative References
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -1210,7 +1279,7 @@ Table of Contents
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
-12.2.  Informative References
+13.2.  Informative References
 
    [A2A]      A2A Project, "Agent2Agent (A2A) Protocol Specification",
               <https://a2a-protocol.org/latest/specification/>.
@@ -1243,6 +1312,12 @@ Table of Contents
               <https://www.anthropic.com/engineering/building-effective-
               agents>.
 
+   [GARMISCH] Naur, P., Ed. and B. Randell, Ed., "Software Engineering:
+              Report of a conference sponsored by the NATO Science
+              Committee, Garmisch, Germany, 7th to 11th October 1968",
+              1969, <https://homepages.cs.ncl.ac.uk/brian.randell/NATO/
+              nato1968.PDF>.
+
    [GPT-TERRA]
               OpenAI, "GPT", <https://openai.com>.
 
@@ -1254,6 +1329,10 @@ Table of Contents
               Duncan, "Know Your Customers' Jobs to Be Done", 2016,
               <https://hbr.org/2016/09/know-your-customers-jobs-to-be-
               done>.
+
+   [LIGHT-DARK]
+              Osmani, A., "Software Factories, Light and Dark", 2026,
+              <https://addyosmani.com/blog/software-factories/>.
 
    [MBTI]     The Myers-Briggs Company, "The Myers-Briggs Type Indicator
               (MBTI)", <https://www.themyersbriggs.com/en-US/Products-
@@ -1288,7 +1367,23 @@ Table of Contents
    [SHAPE-UP] Singer, R., "Shape Up: Stop Running in Circles and Ship
               Work that Matters", 2019, <https://basecamp.com/shapeup>.
 
+   [SOFTWARE-FACTORIES]
+              Greenfield, J. and K. Short, "Software Factories:
+              Assembling Applications with Patterns, Models, Frameworks,
+              and Tools", 2004,
+              <https://www.softwarefactories.com/TheBook.html>.
+
    [SPEC-KIT] GitHub, "Spec Kit", <https://github.com/github/spec-kit>.
+
+   [SPOTIFY-FLEET]
+              Spotify Engineering, "Coding Is No Longer the Constraint:
+              Scaling Developer Experience to Teams and Agents at
+              Spotify", 2026, <https://engineering.atspotify.com/2026/6/
+              code-with-claude-coding-is-no-longer-the-constraint>.
+
+   [STRONGDM-FACTORY]
+              McCarthy, J., "Software Factories And The Agentic Moment",
+              2026, <https://factory.strongdm.ai/>.
 
    [WORKSLOP] Harvard Business Review, "AI-Generated "Workslop" Is
               Destroying Productivity", 2025, <https://hbr.org/2025/09/
