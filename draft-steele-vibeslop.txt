@@ -5,7 +5,7 @@
 Network Working Group                                          O. Steele
 Internet-Draft                                                M. Lavelle
 Intended status: Informational                              Tradeverifyd
-Expires: 14 June 2027                                   11 December 2026
+Expires: 15 June 2027                                   12 December 2026
 
 
                           Vibeslop Confessions
@@ -47,7 +47,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 14 June 2027.
+   This Internet-Draft will expire on 15 June 2027.
 
 Copyright Notice
 
