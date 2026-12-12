@@ -45,3 +45,21 @@ ordinary lowercase BCP 14 words and check mixed-case forms and keyword
 context instead. Review `Bcp14Sparingly` suggestions in context: the
 security recommendations contrasting safe and unsafe behavior express
 safeguards, not mere preferences, and retain their original `SHOULD` wording.
+
+## Website discovery
+
+The Pages publication step runs `scripts/site_discovery.py` after generating
+the branch indexes. It adds an introduction, direct topic links, canonical URLs,
+sharing metadata, and structured data to the main landing page and editor's
+draft. Branch previews and the issue archive use `noindex,follow`. RFC
+submission artifacts are unchanged.
+
+The sitemap is published at
+<https://or13.github.io/draft-steele-vibeslop/sitemap.xml>. Submit this URL in
+Google Search Console and Bing Webmaster Tools when managing those accounts.
+A repository-level `robots.txt` would not govern this project site: crawlers
+read that file at the origin root, which this repository does not own.
+
+Run `python3 -m unittest discover -s tests -v` to check metadata generation.
+Search indexing and inclusion in AI answers are controlled by search providers;
+these changes improve discoverability without guaranteeing either outcome.

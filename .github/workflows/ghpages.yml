@@ -41,6 +41,9 @@ jobs:
         key: i-d-${{ steps.setup.outputs.date }}
         restore-keys: i-d-
 
+    - name: "Test site discovery metadata"
+      run: python3 -m unittest discover -s tests -v
+
     - name: "Build Drafts"
       id: build
       uses: martinthomson/i-d-template@v1
