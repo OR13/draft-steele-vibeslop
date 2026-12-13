@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T11:59:00.735767+00:00",
+  "timestamp": "2026-12-13T10:43:35.526896+00:00",
   "repo": "OR13/draft-steele-vibeslop",
   "labels": [
     {
@@ -516,24 +516,26 @@
       "id": "PR_kwDOTVZNeM8AAAABEP0X_A",
       "title": "Add IETF Vale linting",
       "url": "https://github.com/OR13/draft-steele-vibeslop/pull/10",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "OR13",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "## Summary\n\n- configure the pinned IETF-Draft Vale package from OR13/ietf-vale\n- add `make vale` for local draft linting\n- ignore the downloaded Vale style cache\n\n## Validation\n\n- `vale sync`\n- `make vale`\n- Result: 0 errors, 0 warnings, 0 suggestions.",
       "createdAt": "2026-09-19T19:09:42Z",
-      "updatedAt": "2026-11-29T19:20:55Z",
+      "updatedAt": "2026-12-11T19:20:46Z",
       "baseRepository": "OR13/draft-steele-vibeslop",
       "baseRefName": "main",
       "baseRefOid": "00f7960bdada0e53ae781c21152decd254556710",
       "headRepository": "OR13/draft-steele-vibeslop",
       "headRefName": "feat/value-test",
-      "headRefOid": "be756342d5d944b5fb654568a6ad853b24326cea",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "9ae37137b6cda20f929caf6816e453b355994d3d",
+      "closedAt": "2026-12-11T19:20:46Z",
+      "mergedAt": "2026-12-11T19:20:46Z",
+      "mergedBy": "MJL40635",
+      "mergeCommit": {
+        "oid": "2f182482076e805aa84073e50211b5645b79724f"
+      },
       "comments": [
         {
           "author": "OR13",
@@ -548,33 +550,56 @@
           "body": "@MJL40635 could you please review this PR when you have a chance? Your review and approval would be appreciated.",
           "createdAt": "2026-11-29T19:20:55Z",
           "updatedAt": "2026-11-29T19:20:55Z"
+        },
+        {
+          "author": "OR13",
+          "authorAssociation": "OWNER",
+          "body": "@MJL40635 could you please review this PR again? The review finding is addressed: the URI lint rule now excludes YAML metadata URLs. Vale reports zero errors and warnings, with three advisory suggestions retained for intentional security recommendations. All four proposed PRs combine without conflicts and the combined text and HTML builds pass.",
+          "createdAt": "2026-12-11T19:17:54Z",
+          "updatedAt": "2026-12-11T19:17:54Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOTVZNeM8AAAABd87KhQ",
+          "commit": {
+            "abbreviatedOid": "9ae3713"
+          },
+          "author": "MJL40635",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T19:20:40Z",
+          "updatedAt": "2026-12-11T19:20:40Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 11,
       "id": "PR_kwDOTVZNeM8AAAABOe7CSQ",
       "title": "Add technical debt and quality guardrails; Vale linting",
       "url": "https://github.com/OR13/draft-steele-vibeslop/pull/11",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "OR13",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "Adds a section on technical debt and cleanup as planned work, with terms and security considerations for agent-generated content, plus optional IETF Vale linting (`make vale`).\n\nChecked with Vale 3.26.0: 0 errors, 0 warnings, 0 suggestions on the draft. The draft builds with kramdown-rfc and xml2rfc.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
       "createdAt": "2026-11-11T21:20:13Z",
-      "updatedAt": "2026-11-29T19:20:56Z",
+      "updatedAt": "2026-12-11T19:30:32Z",
       "baseRepository": "OR13/draft-steele-vibeslop",
       "baseRefName": "main",
-      "baseRefOid": "00f7960bdada0e53ae781c21152decd254556710",
+      "baseRefOid": "2f182482076e805aa84073e50211b5645b79724f",
       "headRepository": "OR13/draft-steele-vibeslop",
       "headRefName": "steele/quality-guardrails",
-      "headRefOid": "1f8030f03853d34df305547258a13535bc7a6534",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "d9394ce140568951642204c21c77ba4f844f1de6",
+      "closedAt": "2026-12-11T19:30:32Z",
+      "mergedAt": "2026-12-11T19:30:32Z",
+      "mergedBy": "MJL40635",
+      "mergeCommit": {
+        "oid": "25b7ff4e6b4cdf8ff1662a509f4541ed1537186f"
+      },
       "comments": [
         {
           "author": "OR13",
@@ -582,59 +607,169 @@
           "body": "@MJL40635 could you please review this PR when you have a chance? Your review and approval would be appreciated.",
           "createdAt": "2026-11-29T19:20:56Z",
           "updatedAt": "2026-11-29T19:20:56Z"
+        },
+        {
+          "author": "OR13",
+          "authorAssociation": "OWNER",
+          "body": "@MJL40635 could you please review this PR again? Restored the three SHOULD recommendations for opaque secret references, specific approval scope, and visible attribution. Vale reports zero errors and warnings; the three advisory suggestions are deliberately retained to preserve the security guidance. Validated this together with #10, #12, and #13: clean integration and passing text and HTML builds.",
+          "createdAt": "2026-12-11T19:17:54Z",
+          "updatedAt": "2026-12-11T19:17:54Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOTVZNeM8AAAABd86v5A",
+          "commit": {
+            "abbreviatedOid": "c2fea60"
+          },
+          "author": "MJL40635",
+          "authorAssociation": "COLLABORATOR",
+          "state": "DISMISSED",
+          "body": "",
+          "createdAt": "2026-12-11T19:20:10Z",
+          "updatedAt": "2026-12-11T19:20:48Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOTVZNeM8AAAABd9DHpQ",
+          "commit": {
+            "abbreviatedOid": "d9394ce"
+          },
+          "author": "MJL40635",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T19:30:25Z",
+          "updatedAt": "2026-12-11T19:30:25Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 12,
       "id": "PR_kwDOTVZNeM8AAAABSw787g",
       "title": "Distinguish persistent agents from human-initiated task sessions",
       "url": "https://github.com/OR13/draft-steele-vibeslop/pull/12",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "OR13",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "The draft defines agents, sessions, and harnesses but does not distinguish ongoing delegation from individual task execution. Add terminology and an Agent Lifetimes and Delegation section contrasting \u201cfix this failing test and prepare a patch\u201d with \u201cmonitor test failures and prepare fixes within these limits.\u201d\n\n- Use Grok Bot and dots as examples of ongoing delegation, and interactive Claude Code and Google Antigravity (`agy`) as examples of human-initiated tasks, with primary-source references.\n- Explain that both patterns use harnesses: persistent agents can launch ephemeral workers, and saved memory or long sessions alone do not establish ongoing responsibility.\n- Separate lifetime, activation, continuity, authority, and termination, including ownership, budgets, approval boundaries, and disabling future activation.\n\nValidation: `git diff --check` and `make CI=true NO_RUBY=true` passed, generating text and HTML. The build uses installed tools to bypass stale local virtual-environment paths and Ruby binstubs. Based directly on `main`, independent of the open Vale and quality-guardrail PRs.\n",
       "createdAt": "2026-11-29T19:24:55Z",
-      "updatedAt": "2026-11-29T19:24:56Z",
+      "updatedAt": "2026-12-11T19:19:56Z",
       "baseRepository": "OR13/draft-steele-vibeslop",
       "baseRefName": "main",
       "baseRefOid": "00f7960bdada0e53ae781c21152decd254556710",
       "headRepository": "OR13/draft-steele-vibeslop",
       "headRefName": "steele/persistent-agent-patterns",
       "headRefOid": "11e8b371a59ab76d81ebfa603c8fd3eabaa86cf4",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
-      "reviews": []
+      "closedAt": "2026-12-11T19:19:56Z",
+      "mergedAt": "2026-12-11T19:19:56Z",
+      "mergedBy": "MJL40635",
+      "mergeCommit": {
+        "oid": "8f9ac5ad64f8a04a19f58b3c8187fc52479eebc3"
+      },
+      "comments": [
+        {
+          "author": "OR13",
+          "authorAssociation": "OWNER",
+          "body": "@MJL40635 could you please review this PR when you have a chance? The content review found no blockers. The overlapping section insertion in #13 has now been resolved there; all four proposed PRs combine without conflicts and the combined text and HTML builds pass.",
+          "createdAt": "2026-12-11T19:17:56Z",
+          "updatedAt": "2026-12-11T19:17:56Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTVZNeM8AAAABd86dhA",
+          "commit": {
+            "abbreviatedOid": "11e8b37"
+          },
+          "author": "MJL40635",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T19:19:50Z",
+          "updatedAt": "2026-12-11T19:19:50Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 13,
       "id": "PR_kwDOTVZNeM8AAAABS0_a6w",
       "title": "Define the agentic software factory pattern",
       "url": "https://github.com/OR13/draft-steele-vibeslop/pull/13",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "OR13",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "## Changes\n\n- Define Software Factory in Terminology and distinguish its delivery role from the Agent Harness.\n- Trace the factory metaphor from Bemer's 1968 proposal to Greenfield and Short's 2004 product-line approach. Describe intake, execution, verification, and release feedback using the draft's existing terms.\n- Use Spotify and StrongDM as reported examples. Explain where human judgment and release authority sit in light and dark factories, without treating a new pull request as evidence of a verified release.\n\n## Validation\n\n- `git diff --check`\n- Rendered and checked the text and HTML with `kramdown-rfc` and `xml2rfc`.\n",
       "createdAt": "2026-11-30T03:34:04Z",
-      "updatedAt": "2026-11-30T03:34:05Z",
+      "updatedAt": "2026-12-11T19:19:37Z",
       "baseRepository": "OR13/draft-steele-vibeslop",
       "baseRefName": "main",
       "baseRefOid": "00f7960bdada0e53ae781c21152decd254556710",
       "headRepository": "OR13/draft-steele-vibeslop",
       "headRefName": "steele/software-factory",
-      "headRefOid": "908b1435930dba9955b7f91ea478e0b8aa79ecd8",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "fbf576e939c813ef77a6568ebd0c34adfea0f5cb",
+      "closedAt": "2026-12-11T19:19:37Z",
+      "mergedAt": "2026-12-11T19:19:37Z",
+      "mergedBy": "MJL40635",
+      "mergeCommit": {
+        "oid": "353bef10edbf5f09eb8f057b6d3f861be947c4e4"
+      },
+      "comments": [
+        {
+          "author": "OR13",
+          "authorAssociation": "OWNER",
+          "body": "@MJL40635 could you please review this PR again? Moved the software factory section after the delivery roles so it no longer conflicts with the new agent-lifetimes section in #12. All four proposed PRs combine without conflicts, and the combined text and HTML builds pass. No substantive factory text changed.",
+          "createdAt": "2026-12-11T19:17:57Z",
+          "updatedAt": "2026-12-11T19:17:57Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOTVZNeM8AAAABd86FNw",
+          "commit": {
+            "abbreviatedOid": "fbf576e"
+          },
+          "author": "MJL40635",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T19:19:23Z",
+          "updatedAt": "2026-12-11T19:19:23Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "id": "PR_kwDOTVZNeM8AAAABWL_oug",
+      "title": "Improve website SEO and answer-engine discoverability",
+      "url": "https://github.com/OR13/draft-steele-vibeslop/pull/14",
+      "state": "MERGED",
+      "author": "OR13",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "The generated Pages landing page lacked a descriptive introduction and canonical metadata, and branch previews could compete with the main draft in search. Add a publication-only enhancement step with a concise introduction, direct topic links, canonical URLs, descriptions, Open Graph metadata, WebPage/TechArticle structured data, a sitemap, and noindex directives for preview and archive pages. Preserve the draft format, branch navigation, and RFC submission artifacts.\n\nValidation: metadata generation tests pass, including repeated execution and preview exclusion; every landing-page topic anchor exists in the published draft; make dry-run confirms enhancement runs after index generation and before the Pages commit. Tests run in CI. Search Console and Bing sitemap submission remain an account-owner step; no indexing or ranking guarantees are implied.",
+      "createdAt": "2026-12-11T22:10:09Z",
+      "updatedAt": "2026-12-12T16:40:37Z",
+      "baseRepository": "OR13/draft-steele-vibeslop",
+      "baseRefName": "main",
+      "baseRefOid": "25b7ff4e6b4cdf8ff1662a509f4541ed1537186f",
+      "headRepository": "OR13/draft-steele-vibeslop",
+      "headRefName": "steele/site-discovery",
+      "headRefOid": "c4d26fa1b01f1163288d10881d52c6f55867392f",
+      "closedAt": "2026-12-12T16:40:37Z",
+      "mergedAt": "2026-12-12T16:40:37Z",
+      "mergedBy": "OR13",
+      "mergeCommit": {
+        "oid": "1731413bfe2f82d939fcd3c22c58b6c01f681bb0"
+      },
       "comments": [],
       "reviews": []
     }
